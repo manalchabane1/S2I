@@ -99,8 +99,8 @@ def buildSampleFromPath(path1, path2):
 
 #A tester 
 def fitFromHisto(S, algo):
-    X= np.array([image['X_histo'] for img in S])
-    Y= np.array([image['y_true_class'] for img in S])
+    X= np.array([img['X_histo'] for img in S])
+    Y= np.array([img['y_true_class'] for img in S])
     algo=GaussianNB()
     algo.fit(X)
     return algo
