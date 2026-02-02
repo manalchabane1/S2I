@@ -69,3 +69,28 @@ def computeHisto(image_path):
     
     plt.legend()
     plt.show()
+
+
+
+def buildSampleFromPath(path1, path2):
+    S = []
+
+    for path, label in [(path1, +1), (path2, -1)]:
+        for file in os.listdir(path):
+            try:
+                full_path = os.path.join(path, file)
+                img = Image.open(full_path).convert("RGB")
+
+                image_dict = {
+                    "name_path": full_path,
+                    "resized_image": img,
+                    "X_histo": None,
+                    "y_true_class": label,
+                    "y_predicted_class": None
+                }
+
+                S.append(image_dict)
+            except:
+                pass
+
+    return S
