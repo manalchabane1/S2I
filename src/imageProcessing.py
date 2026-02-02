@@ -1,4 +1,5 @@
 from PIL import Image
+import matplotlib.pyplot as plt
 import os
 
 
@@ -41,7 +42,30 @@ def convert_image_to_jpeg_from_directory(directory_source,directory_dest):
                 image_count+=1
 
 
-directory_source=r"C:\Users\arnau\projetIA\Init"
-directory_dest=r"C:\Users\arnau\projetIA\ImgConvert"
+# directory_source=r"C:\Users\arnau\projetIA\Init"
+# directory_dest=r"C:\Users\arnau\projetIA\ImgConvert"
+# convert_image_to_jpeg_from_directory(directory_source,directory_dest)
+directory_source=r"/home/manal-chabane/Documents/s2i_iaa/data"
+directory_dest=r"/home/manal-chabane/Documents/s2i_iaa/data/imgConvert"
 convert_image_to_jpeg_from_directory(directory_source,directory_dest)
 
+def computeHisto(image_path):
+    image = Image.open(image_path)
+    image = image.convert('RGB')
+    histogram = image.histogram()
+
+    r_hist = histogram[0:256]
+    g_hist = histogram[256:512]
+    b_hist = histogram[512:768]
+
+    plt.figure(figsize=(10, 6))
+    plt.title("Color Histogram")
+    plt.xlabel("Pixel Value")
+    plt.ylabel("Frequency")
+    
+    plt.plot(r_hist, color='red', label='Red')
+    plt.plot(g_hist, color='green', label='Green')
+    plt.plot(b_hist, color='blue', label='Blue')
+    
+    plt.legend()
+    plt.show()
