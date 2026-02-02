@@ -102,6 +102,6 @@ def fitFromHisto(S, algo):
     X= np.array([img['X_histo'] for img in S])
     Y= np.array([img['y_true_class'] for img in S])
     algo=GaussianNB()
-    algo.fit(X)
+    algo.fit(X,Y)
     return algo
 
