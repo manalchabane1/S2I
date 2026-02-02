@@ -1,6 +1,8 @@
 from PIL import Image
 import matplotlib.pyplot as plt
 import os
+from sklearn.naive_bayes import GaussianNB
+import numpy as np
 
 
 #path = "/home/manal-chabane/Downloads/Init/Mer"
@@ -94,3 +96,12 @@ def buildSampleFromPath(path1, path2):
                 pass
 
     return S
+
+#A tester 
+def fitFromHisto(S, algo):
+    X= np.array([image['X_histo'] for img in S])
+    Y= np.array([image['y_true_class'] for img in S])
+    algo=GaussianNB()
+    algo.fit(X)
+    return algo
+
