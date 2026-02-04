@@ -110,3 +110,26 @@ def fitFromHisto(S, algo):
     model.fit(X,y)
     print(f"Fit avec algo {algo['name']} terminé")
     return model
+
+
+    def fitFromHisto(S, algo=None):
+    X = np.array([img['X_histo'] for img in S])
+    Y = np.array([img['y_true_class'] for img in S])
+
+    model = GaussianNB()
+    model.fit(X, Y)
+    return model
+
+def predictSingle(img_dict, model):
+    histo = img_dict["X_histo"].reshape(1, -1)
+    return model.predict(histo)[0]
+
+def predictFromHisto(S, model):
+    y_pred = []
+    for img in S:
+        pred = predictSingle(img, model)
+        img["y_predicted_class"] = pred
+        y_pred.append(pred)
+    return np.array(y_pred)
+
+
