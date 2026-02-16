@@ -4,12 +4,10 @@ from sklearn.naive_bayes import GaussianNB
 from imageProcessing import buildSampleFromPath 
 import os
 from sklearn.model_selection import cross_val_score
+from sklearn import tree
+from sklearn.ensemble import RandomForestClassifier
 
-algolist=[
-    {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}},
-    {"name":sklearn.neighbors.NearestNeighbors,"hyper_param":{"n_neighbors":2, "algorithm":'ball_tree',"metric":'manhattan'}},
-    {"name":sklearn.neighbors.NearestNeighbors,"hyper_param":{"n_neighbors":4, "algorithm":'kd_tree',"metric":'euclidean'}},
-    {"name":sklearn.svm.SVC,"hyper_param":{"C": 10, "kernel": "rbf","gamma": "scale","class_weight": "balanced","random_state": 42}}]
+
 
 def fitFromHisto(S, algo):
     X= np.array([img['X_histo'] for img in S])
@@ -58,17 +56,26 @@ def getXY (S):
 
 def CV(S,algo):
     X,y=getXY(S)
-    scores=cross_val_score(algo["name"](),X,y,scoring="accuracy")
+    scores=cross_val_score(algo["name"](**algo['hyper_param']),X,y,scoring="accuracy")
     return scores.mean()
     
 
 S=buildSampleFromPath(os.getcwd(), "data")
 print(S)
-algo= {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}}
+#algo= {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}}
 print("Debutfit")
-model=fitFromHisto(S, algo)
-print("Debutpredict")
-predictFromHisto(S, model)
-CV_value=CV(S,algo)
-print(CV_value)
+algolist=[
+    {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}},
+    {"name":tree.DecisionTreeClassifier,"hyper_param":{}},
+    {"name":RandomForestClassifier,"hyper_param":{"max_depth":2, "random_state":0}},
+    #{"name":sklearn.neighbors.NearestNeighbors,"hyper_param":{"n_neighbors":2, "algorithm":'ball_tree',"metric":'manhattan'}},
+    #{"name":sklearn.neighbors.NearestNeighbors,"hyper_param":{"n_neighbors":4, "algorithm":'kd_tree',"metric":'euclidean'}},
+    #{"name":sklearn.svm.SVC,"hyper_param":{"C": 10, "kernel": "rbf","gamma": "scale","class_weight": "balanced","random_state": 42}}
+    ]
+for algo in algolist :
+    model=fitFromHisto(S, algo)
+    print("Debutpredict")
+    predictFromHisto(S, model)
+    CV_value=CV(S,algo)
+    print(CV_value)
 
