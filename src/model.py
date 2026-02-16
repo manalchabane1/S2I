@@ -59,14 +59,11 @@ def CV(S,algo):
     scores=cross_val_score(algo["name"](**algo['hyper_param']),X,y,scoring="accuracy")
     return scores.mean()
     
-
 S=buildSampleFromPath(os.getcwd(), "data")
-print(S)
 #algo= {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}}
-print("Debutfit")
 algolist=[
     {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}},
-    {"name":tree.DecisionTreeClassifier,"hyper_param":{}},
+    {"name":tree.DecisionTreeClassifier,"hyper_param":{"max_depth":5}},
     {"name":RandomForestClassifier,"hyper_param":{"max_depth":2, "random_state":0}},
     #{"name":sklearn.neighbors.NearestNeighbors,"hyper_param":{"n_neighbors":2, "algorithm":'ball_tree',"metric":'manhattan'}},
     #{"name":sklearn.neighbors.NearestNeighbors,"hyper_param":{"n_neighbors":4, "algorithm":'kd_tree',"metric":'euclidean'}},
@@ -74,8 +71,13 @@ algolist=[
     ]
 for algo in algolist :
     model=fitFromHisto(S, algo)
-    print("Debutpredict")
+    print(algo["name"])
     predictFromHisto(S, model)
+    empirical_error_value=empiricalError(S, model)
+    print(f"erreur empirique : {empirical_error_value}")
+    empirical_success_value=1-empirical_error_value
+    print(f"succes empirique : {empirical_success_value}")
     CV_value=CV(S,algo)
-    print(CV_value)
+    print(f"CV value = {CV_value} " )
 
+#on peut jouer sur taille de conversion des images pour ameliorer prediction ou modifier la conversin en historique des couleurs
