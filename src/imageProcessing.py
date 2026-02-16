@@ -5,103 +5,83 @@ from sklearn.naive_bayes import GaussianNB
 import numpy as np
 
 
-#path = "/home/manal-chabane/Downloads/Init/Mer"
-#dirs = os.listdir(path)
-#dir = os.path.join(path, "resizedImages")
-#os.makedirs(dir, exist_ok=True)
-
 def resizeImage(img, h, l):
-    #image = Image.open(i)
-    #image = image.convert('RGB')
-    resizedImage = img.resize((l,h), Image.Resampling.LANCZOS)
-    #base_name = os.path.basename(i)
-    #save_path = os.path.join(dir, base_name)
-    #resizedImage.save(save_path, 'JPEG', quality = 90)
-    return resizedImage
+    return img.resize((l,h), Image.Resampling.LANCZOS)
 
 
 
-
-#path = "/home/manal-chabane/Downloads/Init/Mer/naqq.jpg"
-#resizeImage(path, 256, 512)
-
-def convert_image_to_jpeg_from_directory(directory_source,directory_dest):
-    list_directory=["Mer","Ailleurs"]
-    image_count=0
-    for dir in list_directory:
-        filepath_dir_source=os.path.join(directory_source,dir)
-        filepath_dir_dest=os.path.join(directory_dest,dir)
-        if not os.path.exists(filepath_dir_dest):
-            os.makedirs(filepath_dir_dest)
-        for file in os.listdir(filepath_dir_source):
-            filename = os.fsdecode(file)
-            with Image.open(os.path.join(filepath_dir_source,filename)) as img:
-                rgb_im = img.convert('RGB')
-                rgb_im=resizeImage(rgb_im, 256, 512)
-                new_filename=f"{image_count}"+".jpeg"
-                new_filepath=os.path.join(filepath_dir_dest,new_filename)
-                rgb_im.save(new_filepath)
-                image_count+=1
+# def convert_image_to_jpeg_from_directory(directory_source,directory_dest):
+#     list_directory=["Mer","Ailleurs"]
+#     image_count=0
+#     for dir in list_directory:
+#         filepath_dir_source=os.path.join(directory_source,dir)
+#         filepath_dir_dest=os.path.join(directory_dest,dir)
+#         if not os.path.exists(filepath_dir_dest):
+#             os.makedirs(filepath_dir_dest)
+#         for file in os.listdir(filepath_dir_source):
+#             filename = os.fsdecode(file)
+#             with Image.open(os.path.join(filepath_dir_source,filename)) as img:
+#                 rgb_im = img.convert('RGB')
+#                 rgb_im=resizeImage(rgb_im, 256, 512)
+#                 new_filename=f"{image_count}"+".jpeg"
+#                 new_filepath=os.path.join(filepath_dir_dest,new_filename)
+#                 rgb_im.save(new_filepath)
+#                 image_count+=1
 
 
-# directory_source=r"C:\Users\arnau\projetIA\Init"
-# directory_dest=r"C:\Users\arnau\projetIA\ImgConvert"
-# convert_image_to_jpeg_from_directory(directory_source,directory_dest)
-directory_source=r"/home/manal-chabane/Documents/s2i_iaa/data"
-directory_dest=r"/home/manal-chabane/Documents/s2i_iaa/data/imgConvert"
-convert_image_to_jpeg_from_directory(directory_source,directory_dest)
+def computeHisto(img):
+    img = img.convert('RGB')
+    histogram = img.histogram()
+    return np.array(histogram, dtype=np.float64)
 
-def computeHisto(image_path):
-    image = Image.open(image_path)
-    image = image.convert('RGB')
-    histogram = image.histogram()
+    # r_hist = histogram[0:256]
+    # g_hist = histogram[256:512]
+    # b_hist = histogram[512:768]
 
-    r_hist = histogram[0:256]
-    g_hist = histogram[256:512]
-    b_hist = histogram[512:768]
-
-    plt.figure(figsize=(10, 6))
-    plt.title("Color Histogram")
-    plt.xlabel("Pixel Value")
-    plt.ylabel("Frequency")
+    # plt.figure(figsize=(10, 6))
+    # plt.title("Color Histogram")
+    # plt.xlabel("Pixel Value")
+    # plt.ylabel("Frequency")
     
-    plt.plot(r_hist, color='red', label='Red')
-    plt.plot(g_hist, color='green', label='Green')
-    plt.plot(b_hist, color='blue', label='Blue')
+    # plt.plot(r_hist, color='red', label='Red')
+    # plt.plot(g_hist, color='green', label='Green')
+    # plt.plot(b_hist, color='blue', label='Blue')
     
-    plt.legend()
-    plt.show()
+    # plt.legend()
+    # plt.show()
 
 
 
-def buildSampleFromPath(path1, path2):
+def buildSampleFromPath(root_path, split):
     S = []
+    classes = [("Mer", +1), ("Ailleurs", -1)]
 
-    for path, label in [(path1, +1), (path2, -1)]:
-        for file in os.listdir(path):
+    for folder_name, label in classes:
+        folder_path = os.path.join(root_path, split, folder_name)
+        
+        for file in os.listdir(folder_path):
+            full_path = os.path.join(folder_path, file)
+            
             try:
-                full_path = os.path.join(path, file)
                 img = Image.open(full_path).convert("RGB")
-
+                img = resizeImage(img, 256, 512)
+                
                 image_dict = {
                     "name_path": full_path,
                     "resized_image": img,
-                    "X_histo": None,
+                    "X_histo": computeHisto(img),
                     "y_true_class": label,
                     "y_predicted_class": None
                 }
 
                 S.append(image_dict)
+            
             except:
                 pass
 
     return S
 
-#A tester 
-def fitFromHisto(S, algo):
-    X= np.array([img['X_histo'] for img in S])
-    Y= np.array([img['y_true_class'] for img in S])
-    algo=GaussianNB()
-    algo.fit(X)
-    return algo
-
+def getXY (S):
+    x = np.array ([img["X_histo"] for img in S])
+    y = np.array([img["y_true_class"] for img in S])
+    return x, y
