@@ -1,7 +1,6 @@
 from PIL import Image
 import matplotlib.pyplot as plt
 import os
-from sklearn.naive_bayes import GaussianNB
 import numpy as np
 
 
