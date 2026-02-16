@@ -40,3 +40,11 @@ def predictFromHisto(S, model):
         img["y_predicted_class"] = pred
         y_pred.append(pred)
     return np.array(y_pred)
+
+
+
+    def empiricalError(S, model):
+    y_pred = predictFromHisto(S, model)
+    y_true = np.array([img["y_true_class"] for img in S])
+    error = np.mean(y_pred != y_true)
+    return error
