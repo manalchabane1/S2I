@@ -1,6 +1,12 @@
 import numpy as np
 import sklearn
 from sklearn.naive_bayes import GaussianNB
+import numpy as np
+import sklearn
+from sklearn.naive_bayes import GaussianNB
+from imageProcessing import buildSampleFromPath 
+import os
+from sklearn.model_selection import cross_val_score
 
 algolist=[
     {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}},
@@ -43,8 +49,30 @@ def predictFromHisto(S, model):
 
 
 
-    def empiricalError(S, model):
+def empiricalError(S, model):
     y_pred = predictFromHisto(S, model)
     y_true = np.array([img["y_true_class"] for img in S])
     error = np.mean(y_pred != y_true)
     return error
+
+def getXY (S):
+    x = np.array ([img["X_histo"] for img in S])
+    y = np.array([img["y_true_class"] for img in S])
+    return x, y
+
+def CV(S,algo):
+    X,y=getXY(S)
+    scores=cross_val_score(algo["name"](),X,y,scoring="accuracy")
+    return scores.mean()
+    
+
+S=buildSampleFromPath(os.getcwd(), "data")
+print(S)
+algo= {"name":sklearn.naive_bayes.GaussianNB,"hyper_param":{}}
+print("Debutfit")
+model=fitFromHisto(S, algo)
+print("Debutpredict")
+predictFromHisto(S, model)
+CV_value=CV(S,algo)
+print(CV_value)
+
