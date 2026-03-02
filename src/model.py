@@ -97,11 +97,11 @@ def main():
             model = fitFromHisto(S_train, algo, feature_key)
 
             EE = empiricalError(S_train, model, feature_key)
-            CV = 1 - CV(S_train, algo, feature_key)
+            cv = 1 - CV(S_train, algo, feature_key)
             EE_TEST = empiricalError(S_test, model, feature_key)
 
             name = algo["name"].__name__
-            print(f"{name:<25} EE={EE:.3f}  CV={ER:.3f}  EE_TEST={TEST:.3f}")
+            print(f"{name:<25} EE={EE:.3f}  CV={cv:.3f}  EE_TEST={EE_TEST:.3f}")
 
 if __name__ == "__main__":
     main()
