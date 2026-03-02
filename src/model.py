@@ -97,19 +97,14 @@ def main():
             model = fitFromHisto(S_train, algo, feature_key)
 
             EE = empiricalError(S_train, model, feature_key)
-            ER = 1 - CV(S_train, algo, feature_key)
-            TEST = empiricalError(S_test, model, feature_key)
+            CV = 1 - CV(S_train, algo, feature_key)
+            EE_TEST = empiricalError(S_test, model, feature_key)
 
             name = algo["name"].__name__
-            print(f"{name:<25} EE={EE:.3f}  ER={ER:.3f}  TEST={TEST:.3f}")
+            print(f"{name:<25} EE={EE:.3f}  CV={ER:.3f}  EE_TEST={TEST:.3f}")
 
 if __name__ == "__main__":
     main()
-
-
-
-
-
 
 # S=buildSampleFromPath(os.getcwd(), "data")
 # print(S)
@@ -130,3 +125,4 @@ if __name__ == "__main__":
 #     CV_value=CV(S,algo)
 #     print(CV_value)
 
+#on peut jouer sur taille de conversion des images pour ameliorer prediction ou modifier la conversin en historique des couleurs
