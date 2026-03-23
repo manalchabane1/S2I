@@ -1,0 +1,71 @@
+==============================================================================================================
+CLASSEMENTS DES RESULTATS - v5 (3 splits 80/20, moyennes)
+==============================================================================================================
+
+--------------------------------------------------------------------------------------------------------------
+TOP 20 MEILLEURS RESULTATS (Erreur Test moyenne la plus basse)
+--------------------------------------------------------------------------------------------------------------
+ 1. SVC                                 | X_band3_global_rgb_hsv              | EE_test=0.161 +/-0.032 | EE_train=0.076 | 5.0s
+ 2. Voting_ALL_7                        | X_band3_rgb_hsv_hog                 | EE_test=0.161 +/-0.021 | EE_train=0.003 | 12.2s
+ 3. SVC                                 | X_band3_rgb_hsv                     | EE_test=0.173 +/-0.041 | EE_train=0.067 | 3.4s
+ 4. MLPClassifier                       | X_grid3x3_band3_rgb_hsv             | EE_test=0.173 +/-0.021 | EE_train=0.003 | 67.8s
+ 5. Voting_ALL_7                        | X_band3_globalRgbHsv_hog            | EE_test=0.173 +/-0.025 | EE_train=0.003 | 13.9s
+ 6. SVC                                 | X_grid3x3_rgb_hsv_hog               | EE_test=0.177 +/-0.021 | EE_train=0.031 | 39.0s
+ 7. MLPClassifier                       | X_grid3x3_rgb_hsv_hog               | EE_test=0.177 +/-0.025 | EE_train=0.003 | 94.6s
+ 8. SVC                                 | X_grid3x3_hsv_hog                   | EE_test=0.177 +/-0.025 | EE_train=0.014 | 30.4s
+ 9. SVC                                 | X_band3_rgb_hsv_hog                 | EE_test=0.177 +/-0.023 | EE_train=0.016 | 27.0s
+10. MLPClassifier                       | X_band3_rgb_hsv_hog                 | EE_test=0.177 +/-0.006 | EE_train=0.003 | 71.1s
+11. SVC                                 | X_band3_globalRgbHsv_hog            | EE_test=0.177 +/-0.023 | EE_train=0.015 | 29.0s
+12. GaussianNB                          | X_band3_globalRgbHsv_hog            | EE_test=0.177 +/-0.021 | EE_train=0.146 | 0.8s
+13. SVC                                 | X_grid3x3_band3_rgb_hsv_hog         | EE_test=0.177 +/-0.021 | EE_train=0.045 | 44.4s
+14. MLPClassifier                       | X_grid3x3_band3_rgb_hsv_hog         | EE_test=0.177 +/-0.021 | EE_train=0.003 | 97.7s
+15. GaussianNB                          | X_band3_rgb_hsv_hog                 | EE_test=0.181 +/-0.010 | EE_train=0.140 | 0.7s
+16. Voting_RF_MLP_KNN_LR                | X_band3_rgb_hsv_hog                 | EE_test=0.181 +/-0.017 | EE_train=0.003 | 9.3s
+17. Voting_RF_MLP_KNN_LR                | X_band3_globalRgbHsv_hog            | EE_test=0.181 +/-0.035 | EE_train=0.003 | 11.2s
+18. Voting_RF_MLP_KNN_LR                | X_grid3x3_band3_rgb_hsv_hog         | EE_test=0.181 +/-0.026 | EE_train=0.003 | 13.8s
+19. LogisticRegression                  | X_band3_rgb_hsv                     | EE_test=0.185 +/-0.025 | EE_train=0.041 | 0.7s
+20. LogisticRegression                  | X_grid3x3_band3_rgb_hsv_hog         | EE_test=0.185 +/-0.025 | EE_train=0.003 | 3.2s
+
+--------------------------------------------------------------------------------------------------------------
+CLASSEMENT DES ALGORITHMES (par erreur test moyenne)
+--------------------------------------------------------------------------------------------------------------
+ 1. Voting_ALL_7                        | Moy=0.188 +/-0.027 | Best=0.161 | Tests=  8 | Temps_moy=12.2s
+ 2. SVC                                 | Moy=0.197 +/-0.024 | Best=0.161 | Tests= 23 | Temps_moy=17.5s
+ 3. Voting_RF_MLP_KNN_LR                | Moy=0.200 +/-0.034 | Best=0.181 | Tests=  8 | Temps_moy=9.7s
+ 4. Voting_RF_ET                        | Moy=0.206 +/-0.017 | Best=0.193 | Tests=  8 | Temps_moy=7.4s
+ 5. Voting_SVC_RF_LR                    | Moy=0.209 +/-0.031 | Best=0.185 | Tests=  8 | Temps_moy=7.0s
+ 6. Voting_SVC_RF_ET_GNB                | Moy=0.212 +/-0.018 | Best=0.185 | Tests=  8 | Temps_moy=11.7s
+ 7. Voting_SVC_ET_GNB                   | Moy=0.218 +/-0.014 | Best=0.189 | Tests=  8 | Temps_moy=8.0s
+ 8. LogisticRegression                  | Moy=0.221 +/-0.027 | Best=0.185 | Tests= 23 | Temps_moy=1.6s
+ 9. MLPClassifier                       | Moy=0.222 +/-0.025 | Best=0.173 | Tests= 23 | Temps_moy=52.2s
+10. ExtraTreesClassifier                | Moy=0.223 +/-0.013 | Best=0.193 | Tests= 23 | Temps_moy=71.2s
+11. RandomForestClassifier              | Moy=0.227 +/-0.019 | Best=0.189 | Tests= 23 | Temps_moy=148.0s
+12. GaussianNB                          | Moy=0.230 +/-0.017 | Best=0.177 | Tests= 23 | Temps_moy=0.6s
+13. KNeighborsClassifier                | Moy=0.254 +/-0.025 | Best=0.193 | Tests= 23 | Temps_moy=4.6s
+
+--------------------------------------------------------------------------------------------------------------
+CLASSEMENT DES FEATURES (par erreur test moyenne, algos individuels)
+--------------------------------------------------------------------------------------------------------------
+ 1. X_grid3x3_band3_rgb_hsv_hog         | Moy=0.192 +/-0.020 | Best=0.177 | Tests=  7 | Temps_moy=63.6s
+ 2. X_grid3x3_rgb_hsv_hog               | Moy=0.193 +/-0.021 | Best=0.177 | Tests=  7 | Temps_moy=61.5s
+ 3. X_band3_globalRgbHsv_hog            | Moy=0.196 +/-0.022 | Best=0.177 | Tests=  7 | Temps_moy=53.6s
+ 4. X_band3_rgb_hsv_hog                 | Moy=0.198 +/-0.018 | Best=0.177 | Tests=  7 | Temps_moy=50.2s
+ 5. X_band3_global_rgb_hsv              | Moy=0.206 +/-0.022 | Best=0.161 | Tests=  7 | Temps_moy=25.3s
+ 6. X_band3_rgb_hsv                     | Moy=0.210 +/-0.019 | Best=0.173 | Tests=  7 | Temps_moy=21.1s
+ 7. X_grid3x3_hsv_hog                   | Moy=0.213 +/-0.021 | Best=0.177 | Tests=  7 | Temps_moy=52.4s
+ 8. X_grid3x3_band3_rgb_hsv             | Moy=0.216 +/-0.017 | Best=0.173 | Tests=  7 | Temps_moy=43.4s
+ 9. X_grid3x3_rgb_hog                   | Moy=0.219 +/-0.025 | Best=0.197 | Tests=  7 | Temps_moy=53.2s
+10. X_grid3x3_rgb_hsv                   | Moy=0.220 +/-0.020 | Best=0.193 | Tests=  7 | Temps_moy=36.4s
+11. X_hsv_grid3x3                       | Moy=0.220 +/-0.023 | Best=0.189 | Tests=  7 | Temps_moy=25.0s
+12. X_hsv_band3                         | Moy=0.221 +/-0.019 | Best=0.197 | Tests=  7 | Temps_moy=15.7s
+13. X_global_rgb_hsv                    | Moy=0.223 +/-0.024 | Best=0.205 | Tests=  7 | Temps_moy=13.5s
+14. X_band3_rgb_hog                     | Moy=0.229 +/-0.021 | Best=0.201 | Tests=  7 | Temps_moy=46.6s
+15. X_band3_hsv_hog                     | Moy=0.229 +/-0.028 | Best=0.193 | Tests=  7 | Temps_moy=47.4s
+16. X_global_rgb_hsv_hog                | Moy=0.233 +/-0.020 | Best=0.205 | Tests=  7 | Temps_moy=47.2s
+17. X_hsv_global                        | Moy=0.242 +/-0.026 | Best=0.213 | Tests=  7 | Temps_moy=11.2s
+18. X_rgb_grid3x3                       | Moy=0.242 +/-0.018 | Best=0.217 | Tests=  7 | Temps_moy=25.8s
+19. X_global_hsv_hog                    | Moy=0.244 +/-0.023 | Best=0.201 | Tests=  7 | Temps_moy=45.5s
+20. X_rgb_band3                         | Moy=0.245 +/-0.021 | Best=0.205 | Tests=  7 | Temps_moy=16.4s
+21. X_global_rgb_hog                    | Moy=0.248 +/-0.024 | Best=0.201 | Tests=  7 | Temps_moy=155.8s
+22. X_rgb_global                        | Moy=0.254 +/-0.022 | Best=0.217 | Tests=  7 | Temps_moy=11.7s
+23. X_hog                               | Moy=0.279 +/-0.014 | Best=0.237 | Tests=  7 | Temps_moy=49.1s
