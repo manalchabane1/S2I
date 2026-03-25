@@ -8,14 +8,14 @@ Validation       : Stratified K-Fold (5 splits)
 --- SVC ---
   Score maximal CV  : 0.7986
   Temps d'exécution : 5028.3 secondes
-  Paramètres à copier dans estimators:
+  Hyperparametres :
     C=0.001,
     kernel='linear',
 
 --- RandomForest ---
   Score maximal CV  : 0.7898
   Temps d'exécution : 1225.1 secondes
-  Paramètres à copier dans estimators:
+  Hyperparametres :
     max_depth=None,
     min_samples_leaf=1,
     n_estimators=2000,
@@ -23,14 +23,14 @@ Validation       : Stratified K-Fold (5 splits)
 --- LogisticRegression ---
   Score maximal CV  : 0.7986
   Temps d'exécution : 33.8 secondes
-  Paramètres à copier dans estimators:
+  Hyperparametres :
     C=1,
     max_iter=1000,
 
 --- ExtraTrees ---
   Score maximal CV  : 0.7721
   Temps d'exécution : 382.6 secondes
-  Paramètres à copier dans estimators:
+  Hyperparametres :
     max_depth=None,
     min_samples_leaf=1,
     n_estimators=500,
@@ -38,7 +38,7 @@ Validation       : Stratified K-Fold (5 splits)
 --- MLP ---
   Score maximal CV  : 0.7761
   Temps d'exécution : 1193.4 secondes
-  Paramètres à copier dans estimators:
+  Hyperparametres :
     alpha=0.0001,
     hidden_layer_sizes=(128, 64),
     max_iter=500,
@@ -46,7 +46,7 @@ Validation       : Stratified K-Fold (5 splits)
 --- KNN ---
   Score maximal CV  : 0.6768
   Temps d'exécution : 153.0 secondes
-  Paramètres à copier dans estimators:
+  Hyperparametres :
     metric='euclidean',
     n_neighbors=5,
     weights='distance',
@@ -54,6 +54,6 @@ Validation       : Stratified K-Fold (5 splits)
 --- GaussianNB ---
   Score maximal CV  : 0.7672
   Temps d'exécution : 11.2 secondes
-  Paramètres à copier dans estimators:
+  Hyperparametres :
     var_smoothing=1e-09,
 
